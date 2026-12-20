@@ -1,19 +1,22 @@
+
 name: AppSec CI-CD Pipeline
 
-on:
+'on':
   push:
     branches: [main]
-pull-request:
-  branches: [main]
-workflow_dispatch:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
   pipeline-test:
-      name: pipeline Initialization
-runs-on: ubuntu-latest
+    name: Pipeline Initialization
+    runs-on: ubuntu-latest
 
-steps:
-- name: Checkout Repository
-  uses: actions/checkout@v4
-- name: verify Pipeline
-  run: echo "AppSec CI/CD Pipeline is running successfully."
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Verify Pipeline
+        run: echo "AppSec CI/CD Pipeline is running successfully."
+
