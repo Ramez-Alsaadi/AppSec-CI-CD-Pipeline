@@ -9,8 +9,7 @@ workflow_dispatch:
 
 jobs:
   pipeline-test:
-      name: pipeline
-Initialization
+      name: pipeline Initialization
 runs-on: ubuntu-latest
 
 steps:
