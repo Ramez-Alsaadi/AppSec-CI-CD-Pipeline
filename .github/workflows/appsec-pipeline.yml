@@ -20,3 +20,11 @@ jobs:
       - name: Verify Pipeline
         run: echo "AppSec CI/CD Pipeline is running successfully."
 
+      - name: Run Semgrep SAST
+        run: |
+          pip install semgrep
+          semgrep scan --config auto --error
+
+
+
+
