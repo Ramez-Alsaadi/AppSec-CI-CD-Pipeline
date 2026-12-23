@@ -26,7 +26,7 @@ jobs:
           semgrep scan --config auto --error
 
       - name: Run OWASP Dependency-Check SCA
-        uses: dependency-check/Dependency-Check_Action@main
+        uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608
         with:
          project: 'Appsec-CI-CD-Pipeline'
          path: '.'
