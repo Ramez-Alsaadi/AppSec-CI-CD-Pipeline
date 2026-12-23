@@ -35,4 +35,9 @@ jobs:
          args: >
            --failOnCVSS 7
 
+      - name: Run Gitleaks Secret Scanning
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}     
+
 
