@@ -25,6 +25,14 @@ jobs:
           pip install semgrep
           semgrep scan --config auto --error
 
-
+      - name: Run OWASP Dependency-Check SCA
+        uses: dependency-check/Dependency-Check_Action@main
+        with:
+         project: 'Appsec-CI-CD-Pipeline'
+         path: '.'
+         format: 'HTML'
+         out: 'reports'
+         args: >
+           --failOnCVSS 7
 
 
