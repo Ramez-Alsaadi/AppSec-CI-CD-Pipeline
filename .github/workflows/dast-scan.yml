@@ -1,0 +1,46 @@
+
+name: OWASP ZAP DAST Scan
+
+'on':
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  dast-scan:
+    name: Run OWASP ZAP DAST
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Flask
+        run: pip install -r dast-demo-app/requirements.txt
+
+      - name: Start Demo Application
+        run: |
+          python dast-demo-app/app.py > app.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:5000/; then
+              echo "Application is ready."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Application failed to start."
+          cat app.log
+          exit 1
+
+      - name: Run OWASP ZAP Baseline Scan
+        uses: zaproxy/action-baseline@v0.15.0
+        with:
+          target: 'http://127.0.0.1:5000'
+
