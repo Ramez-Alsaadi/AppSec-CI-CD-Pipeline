@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69
         with:
           python-version: '3.12'
 
@@ -40,7 +40,8 @@ jobs:
           exit 1
 
       - name: Run OWASP ZAP Baseline Scan
-        uses: zaproxy/action-baseline@v0.15.0
+        uses: zaproxy/action-baseline@de8ad96
         with:
           target: 'http://127.0.0.1:5000'
+          allow_issue_writing: false
 
