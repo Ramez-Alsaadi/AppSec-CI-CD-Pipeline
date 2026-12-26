@@ -30,8 +30,8 @@ jobs:
         
       - name: Fix Dependency-Check Report Permissions
         if: always()
-        run: sudo chown -R
-        "$(id -u):$(id -g)" reports || true  
+        run: |
+         sudo chown -R "$(id -u):$(id -g)" reports || true  
         with:
          project: 'Appsec-CI-CD-Pipeline'
          path: '.'
