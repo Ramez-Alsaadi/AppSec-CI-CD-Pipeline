@@ -9,8 +9,8 @@ name: AppSec CI-CD Pipeline
   workflow_dispatch:
 
   permissions:
-  contents: read
-  security-events: write
+    contents: read
+    security-events: write
 
 jobs:
   pipeline-test:
