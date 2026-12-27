@@ -8,6 +8,10 @@ name: AppSec CI-CD Pipeline
     branches: [main]
   workflow_dispatch:
 
+  permissions:
+  contents: read
+  security-events: write
+
 jobs:
   pipeline-test:
     name: Pipeline Initialization
@@ -15,8 +19,7 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: 
-            actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608
+        uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608
       - name: Verify Pipeline
         run: echo "AppSec CI/CD Pipeline is running successfully."
 
@@ -27,12 +30,7 @@ jobs:
 
       - name: Run OWASP Dependency-Check SCA
         uses: dependency-check/Dependency-Check_Action@1e54355a8b4c8abaa8cc7d0b70aa655a3bb15a6c
-        
-      - name: Fix Dependency-Check Report Permissions
-        if: always()
-        run: |
-         sudo chown -R "$(id -u):$(id -g)" reports || true  
-        with:
+       with:
          project: 'Appsec-CI-CD-Pipeline'
          path: '.'
          format: 'HTML'
@@ -40,6 +38,11 @@ jobs:
          args: >
            --failOnCVSS 7
 
+      - name: Fix Dependency-Check Report Permissions
+        if: always()
+        run: |
+         sudo chown -R "$(id -u):$(id -g)" reports || true  
+        
       - name: Run Gitleaks Secret Scanning
         uses: gitleaks/gitleaks-action@v3
         env:
