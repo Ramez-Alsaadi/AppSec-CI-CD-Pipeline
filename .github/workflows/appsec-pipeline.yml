@@ -8,7 +8,7 @@ name: AppSec CI-CD Pipeline
     branches: [main]
   workflow_dispatch:
 
-  permissions:
+permissions:
     contents: read
     security-events: write
 
