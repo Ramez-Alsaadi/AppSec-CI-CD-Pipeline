@@ -23,5 +23,3 @@ def about():
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000)
-# TEST SECRET - FAKE FOR TESTING ONLY
-github_token = "ghp_9f8e7d6c5b4a3928171615141312109a8b7c6d"
