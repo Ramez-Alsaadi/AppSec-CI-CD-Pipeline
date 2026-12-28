@@ -20,8 +20,6 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608
-        with:
-          fetch-depth:0
       - name: Verify Pipeline
         run: echo "AppSec CI/CD Pipeline is running successfully."
 
