@@ -23,4 +23,5 @@ def about():
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000)
-
+# TEST SECRET - DO NOT USE IN REAL CODE
+aws_secret_access_key = "wJalrXUtnFEMI/K7MDENG/bpxRfiCYEXAMPLEKEY"
