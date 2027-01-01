@@ -45,8 +45,10 @@ jobs:
          
       - name: Run pip-audit - Python Deep Check 
         run: |
+          ls -la
+          cat requirements.txt || cat dast-demo-app/requirements.txt
          pip install pip-audit
-         pip-audit -r requirements.txt
+         pip-audit -r requirements.txt || pip-audit -r dast-demo-app/requirements.txt
 
       - name: Run Gitleaks Secret Scanning
         uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3
